@@ -1,0 +1,255 @@
+:root {
+  --bg: #000000;
+  --bg-soft: #000000;
+  --panel: #fffdf8;
+  --ink: #2f1c12;
+  --accent: #2f1c12;
+  --line: #7a5a36;
+  --ok: #1f7a4d;
+  --err: #9a1f2b;
+  --high: #8a1d2f;
+  --medium: #3d2a1a;
+  --low: #2a6f8f;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: #000000;
+}
+
+.app-shell {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.brand-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.brand-logo {
+  margin: 0;
+  line-height: 0.95;
+  font-size: clamp(2.2rem, 7vw, 4.8rem);
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: linear-gradient(180deg, #f4d8a7 0%, #c48b47 52%, #5a3518 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 16px rgba(235, 178, 104, 0.42), 0 6px 24px rgba(0, 0, 0, 0.95);
+}
+
+.brand-tagline {
+  margin: 0;
+  color: #b98a58;
+  font-size: 0.82rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.topbar nav { display: flex; gap: 8px; }
+
+button {
+  border: 1px solid var(--line);
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #fff;
+  color: #2f1c12;
+  cursor: pointer;
+}
+
+button.active {
+  background: var(--accent);
+  color: #fff;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px;
+}
+
+.stepper {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 10px 0 16px;
+}
+
+.step-pill {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-size: 0.8rem;
+  background: #fff;
+  color: #4d3322;
+}
+
+.step-pill.active {
+  background: #2f1c12;
+  color: #fff;
+}
+
+.step-pill.done {
+  background: #f4eadb;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+label, fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.92rem;
+}
+
+input, select, textarea {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px;
+  font-size: 0.95rem;
+}
+
+.month-year-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.selected-period {
+  margin: 4px 0 0;
+  font-size: 0.84rem;
+  color: #5a3518;
+  font-weight: 600;
+}
+
+.full-width { grid-column: 1 / -1; }
+
+.tag-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.tag-option {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 6px 8px;
+}
+
+.step-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.ok { color: var(--ok); }
+.err { color: var(--err); }
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.stat-box {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.table-wrap { overflow-x: auto; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  padding: 10px;
+  font-size: 0.9rem;
+}
+
+.badge {
+  padding: 4px 8px;
+  border-radius: 99px;
+  color: #fff;
+  font-size: 0.75rem;
+}
+
+.badge.high { background: var(--high); }
+.badge.medium { background: var(--medium); }
+.badge.low { background: var(--low); }
+
+.email-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 16px;
+}
+
+.email-modal {
+  width: min(760px, 100%);
+  max-height: 86vh;
+  overflow: auto;
+  background: #fffdf8;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.email-modal h3 {
+  margin: 0 0 10px;
+}
+
+.email-modal pre {
+  white-space: pre-wrap;
+  background: #f7efe4;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px;
+  font-family: "Segoe UI", sans-serif;
+  line-height: 1.45;
+}
+
+@media (max-width: 900px) {
+  .form-grid, .stats-grid, .tag-grid { grid-template-columns: 1fr; }
+  .topbar { flex-direction: column; align-items: flex-start; }
+  .brand-logo { letter-spacing: 0.08em; }
+  .step-actions { justify-content: stretch; }
+  .step-actions button { flex: 1; }
+  .month-year-grid { grid-template-columns: 1fr; }
+}
